@@ -1,0 +1,779 @@
+ @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+html {
+    font-size: 14px;
+}
+
+body {
+    font-family: 'Noto Sans', sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(255,255,255,0.30) 0 2px,
+            transparent 3px
+        ),
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(255,255,255,0.25) 0 2px,
+            transparent 3px
+        ),
+        radial-gradient(
+            circle at 25% 80%,
+            rgba(255,255,255,0.25) 0 2px,
+            transparent 3px
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(255,255,255,0.30) 0 2px,
+            transparent 3px
+        ),
+        linear-gradient(
+            135deg,
+            #d8b9a3 0%,
+            #ead9c8 45%,
+            #f5e9dd 100%
+        );
+
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================
+   ✨ FASHION BACKGROUND PATTERN
+   ========================= */
+
+body::before {
+
+    content: "♡     ✦     ♡     ✧     ♡     ✦     ♡     ✧";
+
+    position: fixed;
+
+    inset: -40px;
+
+    font-size: 32px;
+
+    line-height: 130px;
+
+    letter-spacing: 28px;
+
+    color: rgba(255,255,255,0.20);
+
+    transform:
+        rotate(-12deg)
+        scale(1.15);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* =========================
+   PRODUCT CARD
+   ========================= */
+
+.card {
+    border: none !important;
+    border-radius: 15px !important;
+    overflow: hidden;
+    background: #ffffff;
+
+    box-shadow:
+        0 4px 15px rgba(70,45,30,0.10);
+
+    transition: all 0.3s ease;
+
+    height: 100%;
+}
+
+.card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 12px 30px rgba(70,45,30,0.18);
+}
+
+
+/* =========================
+   PRODUCT IMAGE
+   ========================= */
+
+.card img {
+
+    width: 100%;
+
+    height: 300px;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    background-color: #f5eee7;
+
+    padding: 10px;
+
+    transition: transform 0.4s ease;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   CARD CONTENT
+   ========================= */
+
+.card-body {
+    padding: 16px 17px !important;
+}
+
+.card-title {
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: #3f2b20;
+
+    margin-bottom: 10px;
+}
+
+.card-text {
+
+    color: #765f50;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   PRICE
+   ========================= */
+
+.old_price {
+
+    font-weight: 500;
+
+    color: #999 !important;
+
+    text-decoration: line-through;
+
+    margin-right: 8px;
+}
+
+.new_price {
+
+    font-weight: 700;
+
+    background-color: #6b4632 !important;
+
+    color: white !important;
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   PRODUCT ROW SPACING
+   ========================= */
+
+.row {
+    row-gap: 25px;
+}
+
+
+/* =========================
+   PRODUCT DETAIL PAGE
+   ========================= */
+
+.product-view {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(255,255,255,0.45) 0 3px,
+            transparent 4px
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(255,255,255,0.35) 0 3px,
+            transparent 4px
+        ),
+        linear-gradient(
+            135deg,
+            #d8b9a3 0%,
+            #ead9c8 50%,
+            #f5e9dd 100%
+        );
+
+    border-radius: 25px;
+}
+
+
+/* =========================
+   FASHION PATTERN
+   ========================= */
+
+.product-view::before {
+
+    content: "♡   ✦   ♡   ✧   ♡   ✦   ♡";
+
+    position: absolute;
+
+    top: -20px;
+
+    left: -30px;
+
+    font-size: 38px;
+
+    letter-spacing: 25px;
+
+    line-height: 130px;
+
+    color: rgba(255,255,255,0.22);
+
+    transform: rotate(-12deg);
+
+    pointer-events: none;
+}
+
+
+.product-view::after {
+
+    content: "✧   ♡   ✦   ♡   ✧   ♡   ✦";
+
+    position: absolute;
+
+    bottom: -25px;
+
+    right: -40px;
+
+    font-size: 35px;
+
+    letter-spacing: 22px;
+
+    line-height: 120px;
+
+    color: rgba(255,255,255,0.18);
+
+    transform: rotate(-12deg);
+
+    pointer-events: none;
+}
+
+
+/* Keep product content above pattern */
+
+.product-image,
+.product-details {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================
+   PRODUCT DETAIL IMAGE
+   ========================= */
+
+.product-image {
+
+    position: relative;
+
+    width: 48%;
+
+    max-width: 500px;
+
+    background: #f5eee7;
+
+    border-radius: 18px;
+
+    padding: 15px;
+
+    overflow: hidden;
+}
+
+.product-image img {
+
+    width: 100%;
+
+    height: 450px;
+
+    object-fit: contain;
+
+    border-radius: 14px;
+
+    transition: transform 0.4s ease;
+}
+
+.product-image:hover img {
+    transform: scale(1.03);
+}
+
+
+/* =========================
+   HOT LABEL
+   ========================= */
+
+.pic-box {
+
+    position: relative;
+
+    width: 350px !important;
+
+    height: 380px !important;
+
+    flex-shrink: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #faf7f3,
+            #f1e5da
+        );
+
+    border-radius: 18px;
+
+    padding: 15px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(70,45,30,0.10);
+
+    transition: all 0.35s ease;
+}
+
+.pic-box:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(70,45,30,0.16);
+}
+
+
+.pic-box img {
+
+    width: 100% !important;
+
+    height: 430px !important;
+
+    object-fit: contain !important;
+
+    object-position: center;
+
+    border-radius: 15px;
+
+    transition: transform 0.4s ease;
+}
+
+.pic-box:hover img {
+    transform: scale(1.03);
+}
+
+
+/* =========================
+   HOT BADGE
+   ========================= */
+
+.hot {
+
+    position: absolute !important;
+
+    top: 18px !important;
+
+    right: 18px !important;
+
+    width: auto !important;
+
+    padding: 7px 13px !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5e3c,
+            #a8754f
+        ) !important;
+
+    color: white !important;
+
+    border-radius: 20px !important;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 5px 15px rgba(90,55,35,0.25);
+
+    z-index: 10;
+}
+
+.hot::before {
+    content: "✦ ";
+}
+
+
+/* =========================
+   PRODUCT DETAILS
+   ========================= */
+
+.product-details {
+
+    flex: 1;
+
+    width: auto !important;
+
+    padding: 10px 15px;
+
+    margin-left: 0 !important;
+}
+
+.product-details h4 {
+
+    font-size: 26px;
+
+    font-weight: 700;
+
+    color: #3f2b20;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+    margin-bottom: 10px !important;
+}
+
+.product-details h5 {
+
+    font-size: 16px;
+
+    color: #765f50;
+
+    font-weight: 500;
+
+    margin-bottom: 20px !important;
+}
+
+.product-details p {
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    color: #6d5a4d;
+
+    margin-bottom: 15px !important;
+
+    max-width: 520px;
+}
+
+
+/* =========================
+   PRODUCT DETAIL PRICE
+   ========================= */
+
+.product-details .old_price {
+
+    color: #999 !important;
+
+    text-decoration: line-through;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    margin-right: 10px;
+}
+
+.product-details .new_price {
+
+    display: inline-block;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6b4632,
+            #8b6247
+        ) !important;
+
+    color: white !important;
+
+    padding: 7px 14px;
+
+    border-radius: 20px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 4px 10px rgba(90,55,35,0.20);
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.product-details .btn {
+
+    border-radius: 10px;
+
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+.product-details .btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   SECONDARY BUTTON
+   ========================= */
+
+.product-details .btn-secondary {
+
+    background: #eee2d8 !important;
+
+    border: none !important;
+
+    color: #4b3528 !important;
+}
+
+.product-details .btn-secondary:hover {
+    background: #dfcbbb !important;
+}
+
+
+.product-details input {
+
+    border: 1px solid #d8c2b2;
+
+    text-align: center;
+
+    font-weight: 600;
+
+    border-radius: 5px;
+}
+
+
+/* =========================
+   🛒 ADD TO CART
+   ========================= */
+
+.product-details .btn-primary {
+
+    background:
+        linear-gradient(
+            135deg,
+            #7b5036,
+            #5d3c2b
+        ) !important;
+
+    border: none !important;
+
+    padding: 10px 20px;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 6px 15px rgba(90,55,35,0.25);
+}
+
+.product-details .btn-primary:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 20px rgba(90,55,35,0.35);
+}
+
+
+/* =========================
+   ❤️ FAVOURITE BUTTON
+   ========================= */
+
+.product-details .btn-danger {
+
+    background: #f7e8e3 !important;
+
+    color: #9a4c45 !important;
+
+    border: 1px solid #e3c3ba !important;
+
+    width: 48px;
+
+    height: 45px;
+
+    border-radius: 12px;
+
+    font-size: 18px;
+
+    transition: all 0.3s ease;
+}
+
+.product-details .btn-danger:hover {
+
+    background: #8b4f45 !important;
+
+    color: white !important;
+
+    transform: scale(1.08);
+}
+
+
+/* =========================
+   GENERAL BUTTON
+   ========================= */
+
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   📱 MOBILE
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .product-view {
+
+        flex-direction: column;
+
+        gap: 25px;
+
+        padding: 20px;
+
+        margin: 20px 10px;
+    }
+
+    .pic-box {
+
+        width: 100% !important;
+
+        max-width: 390px;
+
+        height: 430px !important;
+    }
+
+    .pic-box img {
+
+        height: 400px !important;
+    }
+
+    .product-details {
+
+        width: 100% !important;
+
+        padding: 5px;
+    }
+
+    .product-details h4 {
+
+        font-size: 21px;
+    }
+}
+
+
+/* =========================
+   🤎 OVERALL BROWN BACKGROUND
+   ========================= */
+
+body {
+
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(255,255,255,0.30) 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(255,255,255,0.25) 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 25% 80%,
+            rgba(255,255,255,0.25) 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(255,255,255,0.30) 0 2px,
+            transparent 3px
+        ),
+
+        linear-gradient(
+            135deg,
+            #d8b9a3 0%,
+            #ead9c8 50%,
+            #f5e9dd 100%
+        );
+
+    min-height: 100vh;
+
+    position: relative;
+}
+
+
+/* =========================
+   ✨ ELEGANT BROWN PATTERN
+   ========================= */
+
+body::before {
+
+    content:
+        "♡     ✦     ♡     ✧     ♡     ✦     ♡     ✧";
+
+    position: fixed;
+
+    inset: -40px;
+
+    font-size: 32px;
+
+    line-height: 130px;
+
+    letter-spacing: 28px;
+
+    color: rgba(255,255,255,0.20);
+
+    transform:
+        rotate(-12deg)
+        scale(1.15);
+
+    pointer-events: none;
+
+    z-index: -1;
+}

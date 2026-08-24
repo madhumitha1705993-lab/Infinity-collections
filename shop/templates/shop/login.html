@@ -1,0 +1,244 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+Login | Infinity Collection
+{% endblock title %}
+
+{% block content %}
+
+<section
+    style="
+        background:linear-gradient(
+            135deg,
+            #d8b9a3,
+            #ead9c8,
+            #f5e9dd
+        );
+        min-height:700px;
+        padding:45px 0;
+    "
+>
+
+<div class="container">
+
+    <!-- PAGE HEADER -->
+
+    <div class="text-center mb-4">
+
+        <span
+            style="
+                display:inline-block;
+                background:#6b4632;
+                color:white;
+                padding:6px 18px;
+                border-radius:20px;
+                font-size:12px;
+                font-weight:600;
+                letter-spacing:0.5px;
+            "
+        >
+            ✨ INFINITY COLLECTION
+        </span>
+
+        <h2
+            class="fw-bold mt-3 mb-2"
+            style="
+                color:#422d21;
+                font-size:30px;
+            "
+        >
+            🔐 Welcome Back
+        </h2>
+
+        <p
+            style="
+                color:#795d4a;
+                font-size:14px;
+            "
+        >
+            Login to continue shopping with Infinity Collection.
+        </p>
+
+    </div>
+
+
+    <!-- LOGIN CARD -->
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-5 col-md-7 col-sm-10">
+
+            <div
+                style="
+                    background:#fffaf6;
+                    border-radius:22px;
+                    padding:32px;
+                    border:1px solid #dfc5b0;
+                    box-shadow:
+                        0 12px 35px rgba(90,55,35,0.15);
+                "
+            >
+
+                {% include 'shop/inc/message.html' %}
+
+
+                <form method="post" action="">
+
+                    {% csrf_token %}
+
+
+                    <!-- USERNAME -->
+
+                    <div class="mb-4">
+
+                        <label
+                            for="username"
+                            style="
+                                color:#5b4030;
+                                font-weight:600;
+                                margin-bottom:8px;
+                            "
+                        >
+                            👤 Username
+                        </label>
+
+                        <div class="input-group">
+
+                            <span
+                                class="input-group-text"
+                                style="
+                                    background:#ead9c8;
+                                    border:1px solid #d6bda9;
+                                    color:#6b4632;
+                                "
+                            >
+                                <i class="fa fa-user"></i>
+                            </span>
+
+                            <input
+                                type="text"
+                                name="username"
+                                id="username"
+                                class="form-control"
+                                placeholder="Enter username"
+                                required
+                                style="
+                                    border:1px solid #d6bda9;
+                                    padding:11px;
+                                "
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="mb-4">
+
+                        <label
+                            for="password"
+                            style="
+                                color:#5b4030;
+                                font-weight:600;
+                                margin-bottom:8px;
+                            "
+                        >
+                            🔒 Password
+                        </label>
+
+                        <div class="input-group">
+
+                            <span
+                                class="input-group-text"
+                                style="
+                                    background:#ead9c8;
+                                    border:1px solid #d6bda9;
+                                    color:#6b4632;
+                                "
+                            >
+                                <i class="fa fa-lock"></i>
+                            </span>
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                class="form-control"
+                                placeholder="Enter password"
+                                required
+                                style="
+                                    border:1px solid #d6bda9;
+                                    padding:11px;
+                                "
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="w-100"
+                        style="
+                            background:linear-gradient(
+                                135deg,
+                                #7b5036,
+                                #5d3c2b
+                            );
+                            color:white;
+                            border:none;
+                            padding:12px;
+                            border-radius:12px;
+                            font-weight:700;
+                            font-size:15px;
+                            box-shadow:
+                                0 6px 15px rgba(90,55,35,0.25);
+                        "
+                    >
+                        🔐 Login
+                    </button>
+
+                </form>
+
+
+                <!-- REGISTER -->
+
+                <div
+                    class="text-center mt-4"
+                    style="
+                        color:#795d4a;
+                        font-size:14px;
+                    "
+                >
+
+                    Don't have an account?
+
+                    <a
+                        href="{% url 'register' %}"
+                        style="
+                            color:#6b4632;
+                            font-weight:700;
+                            text-decoration:none;
+                        "
+                    >
+                        Create Account
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+{% endblock content %}

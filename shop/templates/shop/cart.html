@@ -1,0 +1,383 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+My Cart | Infinity Collections
+{% endblock title %}
+
+{% block content %}
+
+<style>
+    .cart-page {
+        background: #f3e7dc;
+        min-height: 650px;
+        padding-top: 95px;
+        padding-bottom: 50px;
+    }
+
+    .brand-title {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .brand-title span {
+        display: inline-block;
+        background: #5a3825;
+        color: white;
+        padding: 7px 22px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+    }
+
+    .cart-heading {
+        text-align: center;
+        color: #4b2e1f;
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .cart-subtitle {
+        text-align: center;
+        color: #806b5c;
+        margin-bottom: 25px;
+    }
+
+    .cart-box {
+        background: #fffaf6;
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(80, 45, 25, 0.12);
+    }
+
+    .cart-table {
+        margin-bottom: 0;
+    }
+
+    .cart-table thead {
+        background: #5a3825;
+        color: white;
+    }
+
+    .cart-table thead th {
+        padding: 13px 10px;
+        font-size: 14px;
+        border: none;
+    }
+
+    .cart-table tbody td {
+        padding: 13px 10px;
+        vertical-align: middle;
+        color: #4b3a30;
+        border-color: #eadbd0;
+    }
+
+    .product-img {
+        width: 65px;
+        height: 75px;
+        object-fit: contain;
+        border-radius: 10px;
+        background: white;
+        padding: 4px;
+        border: 1px solid #eadbd0;
+        transition: 0.2s;
+    }
+
+    .product-img:hover {
+        transform: scale(1.05);
+    }
+
+    .product-link {
+        text-decoration: none;
+        color: #4b2e1f;
+        font-weight: 600;
+    }
+
+    .product-link:hover {
+        color: #9a6848;
+    }
+
+    .size-badge {
+        background: #ead8c8;
+        color: #5a3825;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .price {
+        font-weight: 600;
+        color: #5a3825;
+    }
+
+    .remove-btn {
+        border-radius: 8px;
+    }
+
+    .cart-footer {
+        border-top: 1px solid #ddcbbd;
+        margin-top: 15px;
+        padding-top: 18px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .total-text {
+        color: #4b2e1f;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .checkout-btn {
+        background: #5a3825;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 9px 18px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .checkout-btn:hover {
+        background: #7a5137;
+        color: white;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 50px 20px;
+        color: #5a3825;
+    }
+
+    @media (max-width: 768px) {
+
+        .cart-page {
+            padding-top: 90px;
+        }
+
+        .cart-box {
+            padding: 10px;
+        }
+
+        .cart-table {
+            font-size: 13px;
+        }
+
+        .product-img {
+            width: 55px;
+            height: 65px;
+        }
+
+        .cart-footer {
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+    }
+</style>
+
+
+<section class="cart-page">
+
+    <div class="container">
+
+        <!-- INFINITY COLLECTIONS -->
+
+        <div class="brand-title">
+            <span>✦ INFINITY COLLECTIONS ✦</span>
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h2 class="cart-heading">
+            🛒 My Shopping Cart
+        </h2>
+
+        <p class="cart-subtitle">
+            Review your selected products before checkout.
+        </p>
+
+
+        {% include 'shop/inc/message.html' %}
+
+
+        {% if cart %}
+
+        <div class="cart-box">
+
+            <div class="table-responsive">
+
+                <table class="table cart-table text-center">
+
+                    <thead>
+
+                        <tr>
+                            <th>Image</th>
+                            <th>Product</th>
+                            <th>Size</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                            <th>Remove</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for item in cart %}
+
+                    <tr>
+
+                        <!-- PRODUCT IMAGE -->
+
+                        <td>
+
+                            <a href="{% url 'product_details' item.product.category.name item.product.name %}">
+
+                                <img
+                                    src="{{ item.product.product_image.url }}"
+                                    class="product-img"
+                                    alt="{{ item.product.name }}"
+                                >
+
+                            </a>
+
+                        </td>
+
+
+                        <!-- PRODUCT NAME -->
+
+                        <td>
+
+                            <a
+                                href="{% url 'product_details' item.product.category.name item.product.name %}"
+                                class="product-link"
+                            >
+                                {{ item.product.name }}
+                            </a>
+
+                        </td>
+
+
+                        <!-- SIZE -->
+
+                        <td>
+
+                            <span class="size-badge">
+                                {{ item.size }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- PRICE -->
+
+                        <td class="price">
+
+                            ₹{{ item.product.selling_price }}
+
+                        </td>
+
+
+                        <!-- QUANTITY -->
+
+                        <td>
+
+                            {{ item.product_qty }}
+
+                        </td>
+
+
+                        <!-- TOTAL -->
+
+                        <td class="price">
+
+                            ₹{{ item.total_cost }}
+
+                        </td>
+
+
+                        <!-- REMOVE -->
+
+                        <td>
+
+                            <a
+                                href="{% url 'remove_cart' item.id %}"
+                                onclick="return confirm('Are you sure you want to remove this product?')"
+                                class="btn btn-danger btn-sm remove-btn"
+                            >
+                                <i class="fa fa-trash"></i>
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- CART FOOTER -->
+
+            <div class="cart-footer">
+
+                <div class="total-text">
+
+                    Total Amount:
+                    ₹{{ cart_total }}
+
+                </div>
+
+
+                <a
+                    href="{% url 'checkout' %}"
+                    class="checkout-btn"
+                >
+
+                    <i class="fa fa-credit-card"></i>
+                    Checkout
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+        <div class="cart-box empty-cart">
+
+            <h4>🛒 Your Cart is Empty</h4>
+
+            <p>
+                Add some beautiful products to your cart.
+            </p>
+
+            <a
+                href="{% url 'collections' %}"
+                class="checkout-btn"
+            >
+                Continue Shopping
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock content %}

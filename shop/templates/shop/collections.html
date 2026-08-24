@@ -1,0 +1,338 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+Collection | Infinity Collection
+{% endblock title %}
+
+{% block content %}
+
+
+<!-- =========================================
+     GRAND COLLECTION HEADER
+     ========================================= -->
+
+<section
+    class="py-5 text-center"
+    style="
+        margin-top:56px;
+        background:
+            linear-gradient(
+                135deg,
+                #5a3828 0%,
+                #704936 50%,
+                #8a6049 100%
+            );
+        min-height:300px;
+        display:flex;
+        align-items:center;
+        position:relative;
+        overflow:hidden;
+    "
+>
+
+    <!-- Decorative Hearts -->
+
+    <div
+        style="
+            position:absolute;
+            top:-35px;
+            left:-10px;
+            font-size:85px;
+            color:rgba(255,255,255,0.07);
+            transform:rotate(-15deg);
+        "
+    >
+        ♡ ✦ ♡
+    </div>
+
+
+    <div
+        style="
+            position:absolute;
+            bottom:-45px;
+            right:-15px;
+            font-size:90px;
+            color:rgba(255,255,255,0.07);
+            transform:rotate(-15deg);
+        "
+    >
+        ✦ ♡ ✧
+    </div>
+
+
+    <div class="container position-relative">
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+
+                <!-- SMALL TITLE -->
+
+                <span
+                    style="
+                        display:inline-block;
+                        background:rgba(255,255,255,0.14);
+                        color:#fff8f2;
+                        padding:8px 20px;
+                        border-radius:30px;
+                        font-size:12px;
+                        font-weight:700;
+                        letter-spacing:2px;
+                        border:1px solid
+                            rgba(255,255,255,0.25);
+                    "
+                >
+                    ✨ INFINITY COLLECTION ✨
+                </span>
+
+
+                <!-- MAIN TITLE -->
+
+                <h1
+                    class="fw-bold mt-4 mb-3"
+                    style="
+                        color:#fffaf6;
+                        font-size:42px;
+                        letter-spacing:1px;
+                        text-shadow:
+                            0 4px 12px
+                            rgba(30,20,10,0.25);
+                    "
+                >
+                    🛍️ Bestsellers
+                </h1>
+
+
+                <!-- DECORATIVE LINE -->
+
+                <div
+                    style="
+                        width:90px;
+                        height:4px;
+                        background:#e8cdb8;
+                        margin:0 auto 20px;
+                        border-radius:10px;
+                    "
+                ></div>
+
+
+                <!-- DESCRIPTION -->
+
+                <p
+                    style="
+                        color:#f4e4d7;
+                        font-size:16px;
+                        line-height:1.7;
+                        max-width:600px;
+                        margin:auto;
+                    "
+                >
+                    Discover our most popular collections
+                    and find something you will love.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     COLLECTIONS
+     ========================================= -->
+
+<section
+    class="py-5"
+    style="
+        background:
+            linear-gradient(
+                135deg,
+                #d8c0ad 0%,
+                #c9aa92 50%,
+                #b99579 100%
+            );
+        min-height:600px;
+    "
+>
+
+    <div class="container">
+
+        <div class="row">
+
+
+            <!-- SECTION TITLE -->
+
+            <div class="col-12 mb-4">
+
+                <h4
+                    class="fw-bold"
+                    style="
+                        color:#4e3022;
+                        font-size:25px;
+                    "
+                >
+                    OUR COLLECTIONS
+                </h4>
+
+
+                <hr
+                    style="
+                        border-color:#8d6a54;
+                        opacity:0.7;
+                    "
+                >
+
+
+                {% include 'shop/inc/message.html' %}
+
+            </div>
+
+
+
+            <!-- =================================
+                 CATEGORY LOOP
+                 ================================= -->
+
+            {% for item in category %}
+
+            <div
+                class="col-12 col-sm-6 col-md-4 col-lg-3"
+            >
+
+                <div
+                    class="card my-3"
+                    style="
+                        border:none !important;
+                        border-radius:18px !important;
+                        overflow:hidden;
+                        background:#fffaf7;
+                        box-shadow:
+                            0 8px 22px
+                            rgba(70,45,30,0.18);
+                        transition:
+                            transform 0.3s ease,
+                            box-shadow 0.3s ease;
+                    "
+                >
+
+
+                    <!-- CATEGORY IMAGE -->
+
+                    <a
+                        href="{% url 'collectionsview' item.name %}"
+                        style="
+                            text-decoration:none;
+                            display:block;
+                        "
+                    >
+
+                        <img
+                            src="{{ item.image.url }}"
+                            class="card-img-top"
+                            alt="{{ item.name }}"
+                            style="
+                                width:100%;
+                                height:240px;
+                                object-fit:cover;
+                                object-position:center;
+                                display:block;
+                            "
+                        >
+
+                    </a>
+
+
+
+                    <!-- CARD CONTENT -->
+
+                    <div
+                        class="card-body text-center"
+                        style="
+                            padding:18px 15px 20px;
+                        "
+                    >
+
+
+                        <!-- CATEGORY NAME -->
+
+                        <a
+                            href="{% url 'collectionsview' item.name %}"
+                            style="
+                                text-decoration:none;
+                            "
+                        >
+
+                            <h5
+                                class="card-title fw-bold mb-2"
+                                style="
+                                    color:#684431;
+                                    font-size:18px;
+                                "
+                            >
+                                {{ item.name }}
+                            </h5>
+
+                        </a>
+
+
+
+                        <!-- DESCRIPTION -->
+
+                        <p
+                            class="card-text"
+                            style="
+                                color:#76665d;
+                                font-size:13px;
+                                line-height:1.6;
+                                min-height:42px;
+                                margin-bottom:15px;
+                            "
+                        >
+                            {{ item.description }}
+                        </p>
+
+
+
+                        <!-- VIEW BUTTON -->
+
+                        <a
+                            href="{% url 'collectionsview' item.name %}"
+                            class="btn"
+                            style="
+                                background:#6b4632;
+                                color:#fff;
+                                border:none;
+                                border-radius:10px;
+                                padding:9px 18px;
+                                font-weight:600;
+                                font-size:13px;
+                                box-shadow:
+                                    0 5px 12px
+                                    rgba(70,45,30,0.18);
+                            "
+                        >
+                            View Collection
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock content %}

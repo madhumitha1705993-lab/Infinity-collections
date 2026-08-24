@@ -1,0 +1,883 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+{{ products.name }} | Infinity Collections
+{% endblock title %}
+
+{% block content %}
+
+<style>
+
+    .product-page {
+        background: #f3e7dc;
+        min-height: 700px;
+        padding-top: 95px;
+        padding-bottom: 55px;
+    }
+
+
+    /* BRAND TITLE */
+
+    .brand-title {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .brand-title span {
+        display: inline-block;
+        background: #5a3825;
+        color: #fff;
+        padding: 8px 24px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        box-shadow: 0 4px 12px rgba(90, 56, 37, 0.18);
+    }
+
+
+    /* BREADCRUMB */
+
+    .breadcrumb-box {
+        max-width: 1000px;
+        margin: 0 auto 18px;
+        color: #806b5c;
+        font-size: 13px;
+    }
+
+    .breadcrumb-box a {
+        color: #8b5e3c;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .breadcrumb-box a:hover {
+        color: #5a3825;
+    }
+
+
+    /* MAIN PRODUCT BOX */
+
+    .product-box {
+        max-width: 1000px;
+        margin: auto;
+        background: #fffaf6;
+        border-radius: 22px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(80, 45, 25, 0.14);
+        border: 1px solid #eadbd0;
+        transition: 0.3s ease;
+    }
+
+    .product-box:hover {
+        box-shadow: 0 14px 35px rgba(80, 45, 25, 0.18);
+    }
+
+
+    /* IMAGE SIDE */
+
+    .image-box {
+        position: relative;
+        background: #f8eee7;
+        border-radius: 18px;
+        padding: 15px;
+        text-align: center;
+        height: 420px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .product-main-img {
+        width: 100%;
+        height: 380px;
+        object-fit: contain;
+        border-radius: 14px;
+        transition: transform 0.4s ease;
+    }
+
+    .image-box:hover .product-main-img {
+        transform: scale(1.04);
+    }
+
+
+    /* HOT BADGE */
+
+    .hot-badge {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: #8b5e3c;
+        color: white;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        z-index: 2;
+    }
+
+
+    /* PRODUCT DETAILS */
+
+    .details-box {
+        padding: 8px 10px 8px 25px;
+    }
+
+    .product-name {
+        color: #4b2e1f;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        line-height: 1.2;
+    }
+
+    .vendor {
+        color: #806b5c;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .vendor strong {
+        color: #5a3825;
+    }
+
+    .description {
+        color: #6f5a4b;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+
+
+    /* PRICE */
+
+    .price-box {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .original-price {
+        color: #9b8a7c;
+        text-decoration: line-through;
+        font-size: 14px;
+    }
+
+    .selling-price {
+        background: #5a3825;
+        color: white;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 700;
+        box-shadow: 0 3px 8px rgba(90, 56, 37, 0.15);
+    }
+
+
+    /* LABEL */
+
+    .form-label-custom {
+        display: block;
+        color: #4b2e1f;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+
+    /* SIZE */
+
+    .size-select {
+        width: 100%;
+        border: 1px solid #d9c4b4;
+        background: #fffaf6;
+        color: #5a3825;
+        border-radius: 9px;
+        padding: 10px 12px;
+        outline: none;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .size-select:hover {
+        border-color: #8b5e3c;
+    }
+
+    .size-select:focus {
+        border-color: #8b5e3c;
+        box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.12);
+    }
+
+
+    /* QUANTITY */
+
+    .quantity-box {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .qty-btn {
+        width: 36px;
+        height: 36px;
+        border: none;
+        background: #5a3825;
+        color: white;
+        font-size: 19px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .qty-btn:hover {
+        background: #7a5137;
+        transform: translateY(-1px);
+    }
+
+    .qty-number {
+        width: 48px;
+        text-align: center;
+        font-weight: 700;
+        color: #4b2e1f;
+        font-size: 15px;
+    }
+
+
+    /* BUTTONS */
+
+    .action-row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .add-cart-btn,
+    .buy-btn {
+        min-height: 40px;
+        border-radius: 9px;
+        padding: 10px 17px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.25s ease;
+        cursor: pointer;
+    }
+
+    .add-cart-btn {
+        background: #5a3825;
+        color: white;
+        border: none;
+    }
+
+    .add-cart-btn:hover {
+        background: #7a5137;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(90, 56, 37, 0.2);
+    }
+
+    .buy-btn {
+        background: #8b5e3c;
+        color: white;
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .buy-btn:hover {
+        background: #6f472d;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(111, 71, 45, 0.2);
+    }
+
+
+    /* FAVOURITE */
+
+    .fav-btn {
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 9px;
+        background: #ead8d0;
+        color: #8b4d4d;
+        font-size: 17px;
+        cursor: pointer;
+        transition: 0.25s ease;
+    }
+
+    .fav-btn:hover {
+        background: #d9b9ad;
+        color: #713b3b;
+        transform: scale(1.06);
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+
+        .product-page {
+            padding-top: 90px;
+            padding-bottom: 35px;
+        }
+
+        .brand-title {
+            margin-bottom: 15px;
+        }
+
+        .brand-title span {
+            font-size: 10px;
+            padding: 7px 18px;
+        }
+
+        .breadcrumb-box {
+            font-size: 12px;
+            padding: 0 5px;
+        }
+
+        .product-box {
+            padding: 13px;
+            border-radius: 17px;
+        }
+
+        .image-box {
+            height: 330px;
+            margin-bottom: 5px;
+            border-radius: 15px;
+        }
+
+        .product-main-img {
+            height: 295px;
+        }
+
+        .details-box {
+            padding: 8px 5px;
+        }
+
+        .product-name {
+            font-size: 21px;
+        }
+
+        .description {
+            font-size: 13px;
+        }
+
+        .selling-price {
+            font-size: 16px;
+            padding: 7px 11px;
+        }
+
+        .action-row {
+            gap: 7px;
+        }
+
+        .add-cart-btn,
+        .buy-btn {
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        .fav-btn {
+            width: 38px;
+            height: 38px;
+        }
+    }
+
+
+    /* SMALL MOBILE */
+
+    @media (max-width: 400px) {
+
+        .product-box {
+            padding: 10px;
+        }
+
+        .image-box {
+            height: 300px;
+        }
+
+        .product-main-img {
+            height: 270px;
+        }
+
+        .product-name {
+            font-size: 19px;
+        }
+
+        .action-row {
+            gap: 6px;
+        }
+
+        .add-cart-btn,
+        .buy-btn {
+            padding: 8px 10px;
+            font-size: 11px;
+        }
+    }
+
+</style>
+
+
+<section class="product-page">
+
+    <div class="container">
+
+        <!-- BRAND -->
+
+        <div class="brand-title">
+
+            <span>
+                ✦ INFINITY COLLECTIONS ✦
+            </span>
+
+        </div>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb-box">
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            &nbsp; / &nbsp;
+
+            <a href="{% url 'collections' %}">
+                Collections
+            </a>
+
+            &nbsp; / &nbsp;
+
+            {{ products.name }}
+
+        </div>
+
+
+        <!-- PRODUCT BOX -->
+
+        <div class="product-box">
+
+            <div class="row g-4 align-items-center">
+
+
+                <!-- IMAGE -->
+
+                <div class="col-lg-5 col-md-5">
+
+                    <div class="image-box">
+
+                        {% if products.trending %}
+
+                        <span class="hot-badge">
+                            ✦ HOT
+                        </span>
+
+                        {% endif %}
+
+
+                        {% if products.product_image %}
+
+                        <img
+                            src="{{ products.product_image.url }}"
+                            class="product-main-img"
+                            alt="{{ products.name }}"
+                        >
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- DETAILS -->
+
+                <div class="col-lg-7 col-md-7">
+
+                    <div class="details-box">
+
+
+                        <h1 class="product-name">
+
+                            {{ products.name }}
+
+                        </h1>
+
+
+                        <div class="vendor">
+
+                            <strong>Brand / Vendor:</strong>
+
+                            {{ products.vendor }}
+
+                        </div>
+
+
+                        <p class="description">
+
+                            {{ products.description }}
+
+                        </p>
+
+
+                        <!-- PRICE -->
+
+                        <div class="price-box">
+
+                            <span class="original-price">
+
+                                ₹{{ products.original_price }}
+
+                            </span>
+
+                            <span class="selling-price">
+
+                                ₹{{ products.selling_price }}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- SIZE -->
+
+                        <div class="mb-3">
+
+                            <label class="form-label-custom">
+
+                                Select Size
+
+                            </label>
+
+                            <select
+                                id="size"
+                                class="size-select"
+                            >
+
+                                <option value="Free Size">
+                                    Free Size
+                                </option>
+
+                                <option value="S">
+                                    S
+                                </option>
+
+                                <option value="M">
+                                    M
+                                </option>
+
+                                <option value="L">
+                                    L
+                                </option>
+
+                                <option value="XL">
+                                    XL
+                                </option>
+
+                                <option value="XXL">
+                                    XXL
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- QUANTITY -->
+
+                        <div>
+
+                            <label class="form-label-custom">
+                                Quantity
+                            </label>
+
+                            <div class="quantity-box">
+
+                                <button
+                                    type="button"
+                                    class="qty-btn"
+                                    onclick="decreaseQty()"
+                                >
+                                    −
+                                </button>
+
+
+                                <span
+                                    id="qty"
+                                    class="qty-number"
+                                >
+                                    1
+                                </span>
+
+
+                                <button
+                                    type="button"
+                                    class="qty-btn"
+                                    onclick="increaseQty()"
+                                >
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="action-row">
+
+                            <button
+                                type="button"
+                                class="add-cart-btn"
+                                onclick="addToCart()"
+                            >
+
+                                <i class="fa fa-shopping-cart"></i>
+
+                                Add to Cart
+
+                            </button>
+
+
+                            <a
+                                href="{% url 'buy_now' products.id %}"
+                                class="buy-btn"
+                            >
+
+                                <i class="fa fa-bolt"></i>
+
+                                Buy Now
+
+                            </a>
+
+
+                            <button
+                                type="button"
+                                class="fav-btn"
+                                onclick="addToFavourite()"
+                                title="Add to Favourite"
+                            >
+
+                                <i class="fa fa-heart"></i>
+
+                            </button>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    let quantity = 1;
+
+    /*
+       Django values are first converted
+       into normal JavaScript numbers.
+    */
+
+    const productId = Number("{{ products.id }}");
+
+    const stockQuantity = Number("{{ products.quantity }}");
+
+
+    /* INCREASE QUANTITY */
+
+    function increaseQty() {
+
+        if (quantity < stockQuantity) {
+
+            quantity++;
+
+            document.getElementById("qty").innerText = quantity;
+
+        }
+
+    }
+
+
+    /* DECREASE QUANTITY */
+
+    function decreaseQty() {
+
+        if (quantity > 1) {
+
+            quantity--;
+
+            document.getElementById("qty").innerText = quantity;
+
+        }
+
+    }
+
+
+    /* CSRF COOKIE */
+
+    function getCookie(name) {
+
+        let cookieValue = null;
+
+        if (document.cookie && document.cookie !== '') {
+
+            const cookies = document.cookie.split(';');
+
+            for (let i = 0; i < cookies.length; i++) {
+
+                const cookie = cookies[i].trim();
+
+                if (
+                    cookie.substring(0, name.length + 1)
+                    === name + '='
+                ) {
+
+                    cookieValue =
+                        decodeURIComponent(
+                            cookie.substring(name.length + 1)
+                        );
+
+                    break;
+
+                }
+
+            }
+
+        }
+
+        return cookieValue;
+
+    }
+
+
+    /* ADD TO CART */
+
+    function addToCart() {
+
+        const size =
+            document.getElementById("size").value;
+
+
+        fetch("{% url 'addtocart' %}", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json",
+
+                "X-CSRFToken":
+                    getCookie("csrftoken"),
+
+                "X-Requested-With":
+                    "XMLHttpRequest"
+
+            },
+
+            body: JSON.stringify({
+
+                pid: productId,
+
+                product_qty: quantity,
+
+                size: size
+
+            })
+
+        })
+
+
+        .then(response => response.json())
+
+
+        .then(data => {
+
+            alert(data.status);
+
+        })
+
+
+        .catch(error => {
+
+            console.log(error);
+
+            alert("Something went wrong.");
+
+        });
+
+    }
+
+
+    /* ADD TO FAVOURITE */
+
+    function addToFavourite() {
+
+        fetch("{% url 'fav' %}", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json",
+
+                "X-CSRFToken":
+                    getCookie("csrftoken"),
+
+                "X-Requested-With":
+                    "XMLHttpRequest"
+
+            },
+
+            body: JSON.stringify({
+
+                pid: productId
+
+            })
+
+        })
+
+
+        .then(response => response.json())
+
+
+        .then(data => {
+
+            alert(data.status);
+
+        })
+
+
+        .catch(error => {
+
+            console.log(error);
+
+            alert("Something went wrong.");
+
+        });
+
+    }
+
+</script>
+
+
+{% endblock content %}

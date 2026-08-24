@@ -1,0 +1,514 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+My Orders | Infinity Collection
+{% endblock title %}
+
+{% block content %}
+
+<section
+    style="
+        background:#f3e5d8;
+        min-height:650px;
+        padding:100px 0 50px 0;
+    "
+>
+
+<div class="container">
+
+    <!-- TITLE -->
+
+    <div class="text-center mb-4">
+
+        <h3
+            style="
+                color:#5b3824;
+                font-weight:700;
+                margin-bottom:5px;
+            "
+        >
+            🛍️ My Orders
+        </h3>
+
+        <p
+            style="
+                color:#8b6b57;
+                margin:0;
+            "
+        >
+            Your orders from Infinity Collection
+        </p>
+
+    </div>
+
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <!-- ORDER CARD -->
+
+        <div
+            style="
+                max-width:800px;
+                margin:0 auto 22px auto;
+                background:#fffaf6;
+                border-radius:16px;
+                padding:18px;
+                border:1px solid #ead8c9;
+                box-shadow:0 4px 15px rgba(80,45,25,0.10);
+            "
+        >
+
+            <!-- ORDER TOP -->
+
+            <div
+                style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    flex-wrap:wrap;
+                    gap:8px;
+                "
+            >
+
+                <div>
+
+                    <div
+                        style="
+                            color:#5b3824;
+                            font-weight:700;
+                            font-size:15px;
+                        "
+                    >
+                        🧾 {{ order.order_id }}
+                    </div>
+
+                    <small style="color:#927664;">
+                        📅 {{ order.created_at|date:"d M Y" }}
+                    </small>
+
+                </div>
+
+
+                <span
+                    style="
+                        background:#8b5e3c;
+                        color:white;
+                        padding:6px 13px;
+                        border-radius:20px;
+                        font-size:12px;
+                        font-weight:600;
+                    "
+                >
+                    {{ order.status }}
+                </span>
+
+            </div>
+
+
+            <hr
+                style="
+                    border:0;
+                    border-top:1px solid #ead8c9;
+                    margin:14px 0;
+                "
+            >
+
+
+            <!-- PRODUCTS -->
+
+            {% for item in order.items.all %}
+
+            <div
+                style="
+                    display:flex;
+                    align-items:center;
+                    background:#f8eee7;
+                    border-radius:12px;
+                    padding:9px;
+                    margin-bottom:9px;
+                "
+            >
+
+                <img
+                    src="{{ item.product.product_image.url }}"
+                    alt="{{ item.product.name }}"
+                    width="60"
+                    height="60"
+                    style="
+                        object-fit:contain;
+                        background:white;
+                        border-radius:9px;
+                        padding:3px;
+                    "
+                >
+
+
+                <div style="margin-left:12px;">
+
+                    <div
+                        style="
+                            color:#5b3824;
+                            font-weight:600;
+                            font-size:14px;
+                        "
+                    >
+                        {{ item.product.name }}
+                    </div>
+
+                    <small style="color:#927664;">
+                        Size: {{ item.size }}
+                        &nbsp; • &nbsp;
+                        Qty: {{ item.product_qty }}
+                    </small>
+
+                </div>
+
+
+                <div
+                    style="
+                        margin-left:auto;
+                        color:#6f472d;
+                        font-weight:700;
+                        font-size:14px;
+                    "
+                >
+                    ₹{{ item.total_cost }}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+            <!-- DELIVERY + TOTAL -->
+
+            <div
+                style="
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    margin-top:15px;
+                    padding:10px 4px;
+                "
+            >
+
+                <div>
+
+                    <small style="color:#927664;">
+                        Expected Delivery
+                    </small>
+
+                    <div
+                        style="
+                            color:#5b3824;
+                            font-weight:700;
+                            font-size:14px;
+                        "
+                    >
+                        📦 {{ order.expected_delivery|date:"d M Y" }}
+                    </div>
+
+                </div>
+
+
+                <div style="text-align:right;">
+
+                    <small style="color:#927664;">
+                        Total
+                    </small>
+
+                    <div
+                        style="
+                            color:#6f472d;
+                            font-weight:700;
+                            font-size:18px;
+                        "
+                    >
+                        ₹{{ order.total_amount }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRACKING -->
+
+            <div
+                style="
+                    background:#fff;
+                    border:1px solid #ead8c9;
+                    border-radius:13px;
+                    padding:14px 10px 12px 10px;
+                    margin-top:5px;
+                "
+            >
+
+                <div
+                    style="
+                        color:#5b3824;
+                        font-weight:700;
+                        font-size:14px;
+                        margin-bottom:15px;
+                    "
+                >
+                    🚚 Order Tracking
+                </div>
+
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:flex-start;
+                    "
+                >
+
+                    <!-- 1 -->
+
+                    <div style="width:20%; text-align:center;">
+
+                        <div
+                            style="
+                                width:25px;
+                                height:25px;
+                                margin:auto;
+                                border-radius:50%;
+                                background:#8b5e3c;
+                                color:white;
+                                font-size:12px;
+                                font-weight:bold;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                            "
+                        >
+                            ✓
+                        </div>
+
+                        <small
+                            style="
+                                display:block;
+                                margin-top:6px;
+                                color:#6f472d;
+                                font-size:9px;
+                            "
+                        >
+                            Placed
+                        </small>
+
+                    </div>
+
+
+                    <!-- 2 -->
+
+                    <div style="width:20%; text-align:center;">
+
+                        <div
+                            style="
+                                width:25px;
+                                height:25px;
+                                margin:auto;
+                                border-radius:50%;
+                                background:#c8a995;
+                                color:white;
+                                font-size:12px;
+                                font-weight:bold;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                            "
+                        >
+                            2
+                        </div>
+
+                        <small
+                            style="
+                                display:block;
+                                margin-top:6px;
+                                color:#927664;
+                                font-size:9px;
+                            "
+                        >
+                            Processing
+                        </small>
+
+                    </div>
+
+
+                    <!-- 3 -->
+
+                    <div style="width:20%; text-align:center;">
+
+                        <div
+                            style="
+                                width:25px;
+                                height:25px;
+                                margin:auto;
+                                border-radius:50%;
+                                background:#c8a995;
+                                color:white;
+                                font-size:12px;
+                                font-weight:bold;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                            "
+                        >
+                            3
+                        </div>
+
+                        <small
+                            style="
+                                display:block;
+                                margin-top:6px;
+                                color:#927664;
+                                font-size:9px;
+                            "
+                        >
+                            Shipped
+                        </small>
+
+                    </div>
+
+
+                    <!-- 4 -->
+
+                    <div style="width:20%; text-align:center;">
+
+                        <div
+                            style="
+                                width:25px;
+                                height:25px;
+                                margin:auto;
+                                border-radius:50%;
+                                background:#c8a995;
+                                color:white;
+                                font-size:12px;
+                                font-weight:bold;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                            "
+                        >
+                            4
+                        </div>
+
+                        <small
+                            style="
+                                display:block;
+                                margin-top:6px;
+                                color:#927664;
+                                font-size:9px;
+                            "
+                        >
+                            On the way
+                        </small>
+
+                    </div>
+
+
+                    <!-- 5 -->
+
+                    <div style="width:20%; text-align:center;">
+
+                        <div
+                            style="
+                                width:25px;
+                                height:25px;
+                                margin:auto;
+                                border-radius:50%;
+                                background:#c8a995;
+                                color:white;
+                                font-size:12px;
+                                font-weight:bold;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                            "
+                        >
+                            5
+                        </div>
+
+                        <small
+                            style="
+                                display:block;
+                                margin-top:6px;
+                                color:#927664;
+                                font-size:9px;
+                            "
+                        >
+                            Delivered
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <!-- NO ORDERS -->
+
+        <div
+            style="
+                max-width:450px;
+                margin:auto;
+                background:#fffaf6;
+                border-radius:16px;
+                padding:40px 20px;
+                text-align:center;
+                box-shadow:0 4px 15px rgba(80,45,25,0.10);
+            "
+        >
+
+            <div style="font-size:42px;">
+                🛍️
+            </div>
+
+            <h5
+                style="
+                    color:#5b3824;
+                    font-weight:700;
+                    margin-top:12px;
+                "
+            >
+                No Orders Yet
+            </h5>
+
+            <p style="color:#927664;">
+                Your orders will appear here.
+            </p>
+
+            <a
+                href="{% url 'collections' %}"
+                style="
+                    display:inline-block;
+                    background:#8b5e3c;
+                    color:white;
+                    text-decoration:none;
+                    padding:9px 20px;
+                    border-radius:9px;
+                    font-weight:600;
+                "
+            >
+                Continue Shopping
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</section>
+
+{% endblock content %}

@@ -1,0 +1,369 @@
+{% extends 'shop/layouts/main.html' %}
+
+{% block title %}
+My Favourite | Infinity Collections
+{% endblock title %}
+
+{% block content %}
+
+<style>
+
+    .fav-page {
+        background: #f3e7dc;
+        min-height: 650px;
+        padding-top: 95px;
+        padding-bottom: 50px;
+    }
+
+
+    /* INFINITY COLLECTIONS */
+
+    .brand-title {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .brand-title span {
+        display: inline-block;
+        background: #5a3825;
+        color: white;
+        padding: 7px 22px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+    }
+
+
+    /* HEADING */
+
+    .fav-heading {
+        text-align: center;
+        color: #4b2e1f;
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+
+    .fav-subtitle {
+        text-align: center;
+        color: #806b5c;
+        margin-bottom: 25px;
+    }
+
+
+    /* MAIN BOX */
+
+    .fav-box {
+        background: #fffaf6;
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(80, 45, 25, 0.12);
+    }
+
+
+    /* TABLE */
+
+    .fav-table {
+        margin-bottom: 0;
+    }
+
+    .fav-table thead {
+        background: #5a3825;
+        color: white;
+    }
+
+    .fav-table thead th {
+        padding: 13px 10px;
+        font-size: 14px;
+        border: none;
+    }
+
+    .fav-table tbody td {
+        padding: 15px 10px;
+        vertical-align: middle;
+        color: #4b3a30;
+        border-color: #eadbd0;
+    }
+
+
+    /* PRODUCT IMAGE */
+
+    .fav-product-img {
+        width: 65px;
+        height: 75px;
+        object-fit: contain;
+        border-radius: 10px;
+        background: white;
+        padding: 4px;
+        border: 1px solid #eadbd0;
+        transition: 0.2s;
+    }
+
+    .fav-product-img:hover {
+        transform: scale(1.05);
+    }
+
+
+    /* PRODUCT NAME */
+
+    .fav-product-link {
+        text-decoration: none;
+        color: #4b2e1f;
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    .fav-product-link:hover {
+        color: #9a6848;
+    }
+
+
+    /* PRICE */
+
+    .fav-price {
+        font-weight: 600;
+        color: #5a3825;
+    }
+
+
+    /* REMOVE BUTTON */
+
+    .fav-remove {
+        border-radius: 8px;
+    }
+
+
+    /* EMPTY FAVOURITE */
+
+    .empty-fav {
+        text-align: center;
+        padding: 50px 20px;
+        color: #5a3825;
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+
+        .fav-page {
+            padding-top: 90px;
+        }
+
+        .fav-box {
+            padding: 10px;
+        }
+
+        .fav-table {
+            font-size: 13px;
+        }
+
+        .fav-product-img {
+            width: 55px;
+            height: 65px;
+        }
+
+        .fav-product-link {
+            font-size: 13px;
+        }
+
+    }
+
+</style>
+
+
+<section class="fav-page">
+
+    <div class="container">
+
+
+        <!-- INFINITY COLLECTIONS -->
+
+        <div class="brand-title">
+
+            <span>
+                ✦ INFINITY COLLECTIONS ✦
+            </span>
+
+        </div>
+
+
+        <!-- HEADING -->
+
+        <h2 class="fav-heading">
+
+            ❤️ My Favourite
+
+        </h2>
+
+
+        <p class="fav-subtitle">
+
+            Your favourite products are saved here.
+
+        </p>
+
+
+        {% include 'shop/inc/message.html' %}
+
+
+        {% if fav %}
+
+
+        <!-- FAVOURITE BOX -->
+
+        <div class="fav-box">
+
+            <div class="table-responsive">
+
+                <table class="table fav-table text-center">
+
+
+                    <!-- TABLE HEADER -->
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Image
+                            </th>
+
+                            <th>
+                                Product
+                            </th>
+
+                            <th>
+                                Price
+                            </th>
+
+                            <th>
+                                Remove
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <!-- TABLE BODY -->
+
+                    <tbody>
+
+
+                    {% for item in fav %}
+
+                    <tr>
+
+
+                        <!-- IMAGE -->
+
+                        <td>
+
+                            <a
+                                href="{% url 'product_details' item.product.category.name item.product.name %}"
+                            >
+
+                                <img
+                                    src="{{ item.product.product_image.url }}"
+                                    class="fav-product-img"
+                                    alt="{{ item.product.name }}"
+                                >
+
+                            </a>
+
+                        </td>
+
+
+                        <!-- PRODUCT -->
+
+                        <td>
+
+                            <a
+                                href="{% url 'product_details' item.product.category.name item.product.name %}"
+                                class="fav-product-link"
+                            >
+
+                                {{ item.product.name }}
+
+                            </a>
+
+                        </td>
+
+
+                        <!-- PRICE -->
+
+                        <td class="fav-price">
+
+                            ₹{{ item.product.selling_price }}
+
+                        </td>
+
+
+                        <!-- REMOVE -->
+
+                        <td>
+
+                            <a
+                                href="{% url 'remove_fav' item.id %}"
+                                onclick="return confirm('Are you sure you want to remove this product?')"
+                                class="btn btn-danger btn-sm fav-remove"
+                            >
+
+                                <i class="fa fa-trash"></i>
+
+                            </a>
+
+                        </td>
+
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- EMPTY FAVOURITE -->
+
+        <div class="fav-box empty-fav">
+
+            <h4>
+                ❤️ No Favourite Items
+            </h4>
+
+            <p>
+                Add some beautiful products to your favourites.
+            </p>
+
+
+            <a
+                href="{% url 'collections' %}"
+                class="checkout-btn"
+            >
+
+                Browse Collections
+
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</section>
+
+{% endblock content %}
